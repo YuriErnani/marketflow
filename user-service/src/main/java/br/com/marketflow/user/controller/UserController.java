@@ -5,12 +5,14 @@ import br.com.marketflow.user.dto.UpdateAccountRequestDTO;
 import br.com.marketflow.user.dto.UserResponseDTO;
 import br.com.marketflow.user.security.AuthenticatedUser;
 import br.com.marketflow.user.service.UserService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+@Tag(name = "My Account", description = "Account of the authenticated user")
 @RestController
 @RequestMapping("/api/v1/users/me")
 @RequiredArgsConstructor
