@@ -7,8 +7,10 @@ import br.com.marketflow.catalog.dto.ProductStatusRequestDTO;
 import br.com.marketflow.catalog.security.AuthenticatedUser;
 import br.com.marketflow.catalog.security.Role;
 import br.com.marketflow.catalog.service.ProductService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 
+@Tag(name = "Products", description = "Product catalog with search, filters and pagination")
 @RestController
 @RequestMapping("/api/v1/products")
 @RequiredArgsConstructor
@@ -50,7 +53,7 @@ public class ProductController {
     }
 
     @GetMapping
-    public PageResponseDTO<ProductResponseDTO> search(@RequestParam(required = false) String name, @RequestParam(required = false) Long categoryId, @RequestParam(required = false) BigDecimal minPrice, @RequestParam(required = false) BigDecimal maxPrice, @PageableDefault(size = 10, sort = "name") Pageable pageable, @AuthenticationPrincipal AuthenticatedUser user) {
+    public PageResponseDTO<ProductResponseDTO> search(@RequestParam(required = false) String name, @RequestParam(required = false) Long categoryId, @RequestParam(required = false) BigDecimal minPrice, @RequestParam(required = false) BigDecimal maxPrice, @ParameterObject @PageableDefault(size = 10, sort = "name") Pageable pageable, @AuthenticationPrincipal AuthenticatedUser user) {
         return productService.search(name, categoryId, minPrice, maxPrice, isAdmin(user), pageable);
     }
 
