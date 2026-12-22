@@ -38,14 +38,22 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(AuthenticationException.class)
     public ProblemDetail handleUnauthenticated(AuthenticationException ex) {
-        return createProblem(HttpStatus.UNAUTHORIZED, "Unauthenticated",
-                "A valid token must be sent in the Authorization header.");
+        return createProblem(HttpStatus.UNAUTHORIZED, "Unauthenticated", "A valid token must be sent in the Authorization header.");
     }
 
     @ExceptionHandler(AccessDeniedException.class)
     public ProblemDetail handleAccessDenied(AccessDeniedException ex) {
-        return createProblem(HttpStatus.FORBIDDEN, "Access Denied",
-                "You do not have permission to access this resource.");
+        return createProblem(HttpStatus.FORBIDDEN, "Access Denied", "You do not have permission to access this resource.");
+    }
+
+    @ExceptionHandler(IncorrectPasswordException.class)
+    public ProblemDetail handleIncorrectPassword(IncorrectPasswordException ex) {
+        return createProblem(HttpStatus.BAD_REQUEST, "Incorrect Password", ex.getMessage());
+    }
+
+    @ExceptionHandler(AdminCannotBeDeactivatedException.class)
+    public ProblemDetail handleAdminCannotBeDeactivated(AdminCannotBeDeactivatedException ex) {
+        return createProblem(HttpStatus.CONFLICT, "Operation Not Allowed", ex.getMessage());
     }
 
     @Override
