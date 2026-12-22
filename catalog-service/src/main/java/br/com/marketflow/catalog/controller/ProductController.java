@@ -1,5 +1,6 @@
 package br.com.marketflow.catalog.controller;
 
+import br.com.marketflow.catalog.dto.PageResponseDTO;
 import br.com.marketflow.catalog.dto.ProductRequestDTO;
 import br.com.marketflow.catalog.dto.ProductResponseDTO;
 import br.com.marketflow.catalog.dto.ProductStatusRequestDTO;
@@ -8,9 +9,13 @@ import br.com.marketflow.catalog.security.Role;
 import br.com.marketflow.catalog.service.ProductService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
+import java.math.BigDecimal;
 
 @RestController
 @RequestMapping("/api/v1/products")
@@ -42,6 +47,11 @@ public class ProductController {
 
     private boolean isAdmin(AuthenticatedUser user) {
         return user != null && user.role() == Role.ADMIN;
+    }
+
+    @GetMapping
+    public PageResponseDTO<ProductResponseDTO> search(@RequestParam(required = false) String name, @RequestParam(required = false) Long categoryId, @RequestParam(required = false) BigDecimal minPrice, @RequestParam(required = false) BigDecimal maxPrice, @PageableDefault(size = 10, sort = "name") Pageable pageable, @AuthenticationPrincipal AuthenticatedUser user) {
+        return productService.search(name, categoryId, minPrice, maxPrice, isAdmin(user), pageable);
     }
 
 }
