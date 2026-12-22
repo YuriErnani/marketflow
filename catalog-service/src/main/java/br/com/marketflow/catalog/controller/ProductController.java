@@ -1,0 +1,47 @@
+package br.com.marketflow.catalog.controller;
+
+import br.com.marketflow.catalog.dto.ProductRequestDTO;
+import br.com.marketflow.catalog.dto.ProductResponseDTO;
+import br.com.marketflow.catalog.dto.ProductStatusRequestDTO;
+import br.com.marketflow.catalog.security.AuthenticatedUser;
+import br.com.marketflow.catalog.security.Role;
+import br.com.marketflow.catalog.service.ProductService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/v1/products")
+@RequiredArgsConstructor
+public class ProductController {
+
+    private final ProductService productService;
+
+    @GetMapping("/{id}")
+    public ProductResponseDTO findById(@PathVariable Long id, @AuthenticationPrincipal AuthenticatedUser user) {
+        return productService.findById(id, isAdmin(user));
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ProductResponseDTO create(@Valid @RequestBody ProductRequestDTO request) {
+        return productService.create(request);
+    }
+
+    @PutMapping("/{id}")
+    public ProductResponseDTO update(@PathVariable Long id, @Valid @RequestBody ProductRequestDTO request) {
+        return productService.update(id, request);
+    }
+
+    @PatchMapping("/{id}/status")
+    public ProductResponseDTO setActive(@PathVariable Long id, @Valid @RequestBody ProductStatusRequestDTO request) {
+        return productService.setActive(id, request.active());
+    }
+
+    private boolean isAdmin(AuthenticatedUser user) {
+        return user != null && user.role() == Role.ADMIN;
+    }
+
+}
