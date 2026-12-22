@@ -31,6 +31,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return createProblem(HttpStatus.CONFLICT, "Data Conflict", "The operation conflicts with existing data.");
     }
 
+    @ExceptionHandler(StockNotFoundException.class)
+    public ProblemDetail handleStockNotFound(StockNotFoundException ex) {
+        return createProblem(HttpStatus.NOT_FOUND, "Stock Not Found", ex.getMessage());
+    }
+
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         Map<String, String> errors = new LinkedHashMap<>();

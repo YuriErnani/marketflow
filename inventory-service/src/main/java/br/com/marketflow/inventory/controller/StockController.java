@@ -1,0 +1,38 @@
+package br.com.marketflow.inventory.controller;
+
+import br.com.marketflow.inventory.dto.PageResponseDTO;
+import br.com.marketflow.inventory.dto.StockEntryRequestDTO;
+import br.com.marketflow.inventory.dto.StockMovementResponseDTO;
+import br.com.marketflow.inventory.dto.StockResponseDTO;
+import br.com.marketflow.inventory.service.StockService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/v1/stocks/{productId}")
+@RequiredArgsConstructor
+public class StockController {
+
+    private final StockService stockService;
+
+    @GetMapping
+    public StockResponseDTO findByProductId(@PathVariable Long productId) {
+        return stockService.findByProductId(productId);
+    }
+
+    @PostMapping("/entries")
+    @ResponseStatus(HttpStatus.CREATED)
+    public StockResponseDTO addEntry(@PathVariable Long productId, @Valid @RequestBody StockEntryRequestDTO request) {
+        return stockService.addEntry(productId, request.quantity());
+    }
+
+    @GetMapping("/movements")
+    public PageResponseDTO<StockMovementResponseDTO> findMovements(@PathVariable Long productId, @PageableDefault(size = 20) Pageable pageable) {
+        return stockService.findMovements(productId, pageable);
+    }
+
+}
