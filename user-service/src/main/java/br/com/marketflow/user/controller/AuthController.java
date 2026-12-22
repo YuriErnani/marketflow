@@ -1,0 +1,24 @@
+package br.com.marketflow.user.controller;
+
+import br.com.marketflow.user.dto.RegisterRequestDTO;
+import br.com.marketflow.user.dto.UserResponseDTO;
+import br.com.marketflow.user.service.AuthService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/v1/auth")
+@RequiredArgsConstructor
+public class AuthController {
+
+    private final AuthService authService;
+
+    @PostMapping("/register")
+    @ResponseStatus(HttpStatus.CREATED)
+    public UserResponseDTO register(@Valid @RequestBody RegisterRequestDTO request) {
+        return authService.register(request);
+    }
+
+}
