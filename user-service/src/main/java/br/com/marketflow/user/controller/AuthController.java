@@ -1,6 +1,8 @@
 package br.com.marketflow.user.controller;
 
+import br.com.marketflow.user.dto.LoginRequestDTO;
 import br.com.marketflow.user.dto.RegisterRequestDTO;
+import br.com.marketflow.user.dto.TokenResponseDTO;
 import br.com.marketflow.user.dto.UserResponseDTO;
 import br.com.marketflow.user.service.AuthService;
 import jakarta.validation.Valid;
@@ -19,6 +21,11 @@ public class AuthController {
     @ResponseStatus(HttpStatus.CREATED)
     public UserResponseDTO register(@Valid @RequestBody RegisterRequestDTO request) {
         return authService.register(request);
+    }
+
+    @PostMapping("/login")
+    public TokenResponseDTO login(@Valid @RequestBody LoginRequestDTO request) {
+        return authService.login(request);
     }
 
 }
