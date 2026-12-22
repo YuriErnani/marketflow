@@ -4,10 +4,12 @@ import br.com.marketflow.catalog.dto.PageResponseDTO;
 import br.com.marketflow.catalog.dto.ProductRequestDTO;
 import br.com.marketflow.catalog.dto.ProductResponseDTO;
 import br.com.marketflow.catalog.entity.Product;
+import br.com.marketflow.catalog.event.ProductCreatedEvent;
 import br.com.marketflow.catalog.exception.InvalidSortException;
 import br.com.marketflow.catalog.exception.ProductNotFoundException;
 import br.com.marketflow.catalog.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,6 +25,7 @@ public class ProductService {
 
     private final ProductRepository productRepository;
     private final CategoryService categoryService;
+    private final ApplicationEventPublisher eventPublisher;
 
     @Transactional(readOnly = true)
     public ProductResponseDTO findById(Long id, boolean isAdmin) {
@@ -38,13 +41,15 @@ public class ProductService {
     public ProductResponseDTO create(ProductRequestDTO request) {
         var category = categoryService.findCategory(request.categoryId());
 
-        var product = new Product(
+        var product = productRepository.save(new Product(
                 request.name().trim(),
                 normalize(request.description()),
                 request.price(),
-                category);
+                category));
 
-        return ProductResponseDTO.from(productRepository.save(product));
+        eventPublisher.publishEvent(new ProductCreatedEvent(product.getId(), product.getName(), product.getCreatedAt()));
+
+        return ProductResponseDTO.from(product);
     }
 
     @Transactional
