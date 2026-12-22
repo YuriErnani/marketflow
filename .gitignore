@@ -1,0 +1,6 @@
+# Configurações locais do IntelliJ
+.idea/
+*.iml
+
+# Variáveis de ambiente com senhas
+.env
