@@ -33,6 +33,7 @@ public class AuthService {
             throw new EmailAlreadyRegisteredException();
 
         var passwordHash = passwordEncoder.encode(request.password());
+
         var user = new User(request.name().trim(), email, passwordHash, Role.CUSTOMER);
 
         return UserResponseDTO.from(userRepository.save(user));
