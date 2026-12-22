@@ -1,5 +1,6 @@
 package br.com.marketflow.catalog.exception;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.*;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.AuthenticationException;
@@ -23,6 +24,21 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(AccessDeniedException.class)
     public ProblemDetail handleAccessDenied(AccessDeniedException ex) {
         return createProblem(HttpStatus.FORBIDDEN, "Access Denied", "You do not have permission to access this resource.");
+    }
+
+    @ExceptionHandler(CategoryNotFoundException.class)
+    public ProblemDetail handleCategoryNotFound(CategoryNotFoundException ex) {
+        return createProblem(HttpStatus.NOT_FOUND, "Category Not Found", ex.getMessage());
+    }
+
+    @ExceptionHandler(CategoryAlreadyExistsException.class)
+    public ProblemDetail handleCategoryAlreadyExists(CategoryAlreadyExistsException ex) {
+        return createProblem(HttpStatus.CONFLICT, "Category Already Exists", ex.getMessage());
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ProblemDetail handleDataIntegrityViolation(DataIntegrityViolationException ex) {
+        return createProblem(HttpStatus.CONFLICT, "Data Conflict", "The operation conflicts with existing data.");
     }
 
     @Override
