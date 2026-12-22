@@ -71,4 +71,15 @@ public class StockService {
         return PageResponseDTO.from(page);
     }
 
+    @Transactional(readOnly = true)
+    public PageResponseDTO<StockResponseDTO> findLowStock(int threshold, Pageable pageable) {
+        var unsorted = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize());
+
+        var page = stockRepository
+                .findByAvailableQuantityLessThanEqualOrderByAvailableQuantityAscProductIdAsc(threshold, unsorted)
+                .map(StockResponseDTO::from);
+
+        return PageResponseDTO.from(page);
+    }
+
 }
