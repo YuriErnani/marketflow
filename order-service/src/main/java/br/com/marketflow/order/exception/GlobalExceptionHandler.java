@@ -51,6 +51,26 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return createProblem(HttpStatus.BAD_REQUEST, "Quantity Limit Exceeded", ex.getMessage());
     }
 
+    @ExceptionHandler(EmptyCartException.class)
+    public ProblemDetail handleEmptyCart(EmptyCartException ex) {
+        return createProblem(HttpStatus.BAD_REQUEST, "Empty Cart", ex.getMessage());
+    }
+
+    @ExceptionHandler(OutOfStockException.class)
+    public ProblemDetail handleOutOfStock(OutOfStockException ex) {
+        var problem = createProblem(HttpStatus.CONFLICT, "Insufficient Stock", ex.getMessage());
+
+        if (ex.getProductId() != null)
+            problem.setProperty("productId", ex.getProductId());
+
+        return problem;
+    }
+
+    @ExceptionHandler(InventoryUnavailableException.class)
+    public ProblemDetail handleInventoryUnavailable(InventoryUnavailableException ex) {
+        return createProblem(HttpStatus.SERVICE_UNAVAILABLE, "Inventory Unavailable", ex.getMessage());
+    }
+
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         Map<String, String> errors = new LinkedHashMap<>();
