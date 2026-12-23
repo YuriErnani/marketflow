@@ -41,6 +41,16 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return createProblem(HttpStatus.SERVICE_UNAVAILABLE, "Catalog Unavailable", ex.getMessage());
     }
 
+    @ExceptionHandler(CartItemNotFoundException.class)
+    public ProblemDetail handleCartItemNotFound(CartItemNotFoundException ex) {
+        return createProblem(HttpStatus.NOT_FOUND, "Cart Item Not Found", ex.getMessage());
+    }
+
+    @ExceptionHandler(QuantityLimitExceededException.class)
+    public ProblemDetail handleQuantityLimitExceeded(QuantityLimitExceededException ex) {
+        return createProblem(HttpStatus.BAD_REQUEST, "Quantity Limit Exceeded", ex.getMessage());
+    }
+
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         Map<String, String> errors = new LinkedHashMap<>();
