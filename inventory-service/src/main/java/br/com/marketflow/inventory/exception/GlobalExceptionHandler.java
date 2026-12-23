@@ -36,6 +36,22 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return createProblem(HttpStatus.NOT_FOUND, "Stock Not Found", ex.getMessage());
     }
 
+    @ExceptionHandler(InsufficientStockException.class)
+    public ProblemDetail handleInsufficientStock(InsufficientStockException ex) {
+        var problem = createProblem(HttpStatus.CONFLICT, "Insufficient Stock", ex.getMessage());
+
+        problem.setProperty("productId", ex.getProductId());
+        problem.setProperty("available", ex.getAvailable());
+        problem.setProperty("requested", ex.getRequested());
+
+        return problem;
+    }
+
+    @ExceptionHandler(ReservationNotFoundException.class)
+    public ProblemDetail handleReservationNotFound(ReservationNotFoundException ex) {
+        return createProblem(HttpStatus.NOT_FOUND, "Reservation Not Found", ex.getMessage());
+    }
+
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         Map<String, String> errors = new LinkedHashMap<>();

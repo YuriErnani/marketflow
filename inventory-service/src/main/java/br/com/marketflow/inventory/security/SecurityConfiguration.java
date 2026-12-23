@@ -3,7 +3,6 @@ package br.com.marketflow.inventory.security;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -15,10 +14,12 @@ import org.springframework.web.servlet.HandlerExceptionResolver;
 public class SecurityConfiguration {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
+    private final InternalApiKeyFilter internalApiKeyFilter;
     private final HandlerExceptionResolver exceptionResolver;
 
-    public SecurityConfiguration(JwtAuthenticationFilter jwtAuthenticationFilter, @Qualifier("handlerExceptionResolver") HandlerExceptionResolver exceptionResolver) {
+    public SecurityConfiguration(JwtAuthenticationFilter jwtAuthenticationFilter, InternalApiKeyFilter internalApiKeyFilter, @Qualifier("handlerExceptionResolver") HandlerExceptionResolver exceptionResolver) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+        this.internalApiKeyFilter = internalApiKeyFilter;
         this.exceptionResolver = exceptionResolver;
     }
 
@@ -39,6 +40,10 @@ public class SecurityConfiguration {
                                 "/swagger-ui.html")
                         .permitAll()
 
+                        .requestMatchers(
+                                "/internal/**")
+                        .hasRole("SERVICE")
+
                         .anyRequest().hasRole("ADMIN"))
 
                 .exceptionHandling(errors -> errors
@@ -49,6 +54,8 @@ public class SecurityConfiguration {
                                 exceptionResolver.resolveException(request, response, null, exception)))
 
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+
+                .addFilterBefore(internalApiKeyFilter, UsernamePasswordAuthenticationFilter.class)
 
                 .build();
     }

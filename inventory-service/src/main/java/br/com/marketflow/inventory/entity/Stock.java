@@ -1,5 +1,6 @@
 package br.com.marketflow.inventory.entity;
 
+import br.com.marketflow.inventory.exception.InsufficientStockException;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -31,6 +32,19 @@ public class Stock {
     }
 
     public void addEntry(int quantity) {
+        this.availableQuantity += quantity;
+    }
+
+    public void reserve(int quantity) {
+        if (quantity > availableQuantity)
+            throw new InsufficientStockException(productId, availableQuantity, quantity);
+
+        this.availableQuantity -= quantity;
+        this.reservedQuantity += quantity;
+    }
+
+    public void release(int quantity) {
+        this.reservedQuantity -= quantity;
         this.availableQuantity += quantity;
     }
 
