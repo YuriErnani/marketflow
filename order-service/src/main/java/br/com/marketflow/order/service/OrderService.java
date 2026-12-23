@@ -1,12 +1,17 @@
 package br.com.marketflow.order.service;
 
 import br.com.marketflow.order.dto.OrderResponseDTO;
+import br.com.marketflow.order.dto.OrderSummaryResponseDTO;
+import br.com.marketflow.order.dto.PageResponseDTO;
 import br.com.marketflow.order.entity.Order;
 import br.com.marketflow.order.exception.EmptyCartException;
+import br.com.marketflow.order.exception.OrderNotFoundException;
 import br.com.marketflow.order.repository.CartItemRepository;
 import br.com.marketflow.order.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -42,6 +47,25 @@ public class OrderService {
         cartItemRepository.deleteByUserId(userId);
 
         log.info("Order {} created for user {}.", order.getId(), userId);
+
+        return OrderResponseDTO.from(order);
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponseDTO<OrderSummaryResponseDTO> findOrders(Long userId, boolean isAdmin, Pageable pageable) {
+        var unsorted = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize());
+
+        var page = isAdmin ? orderRepository.findAllByOrderByCreatedAtDescIdDesc(unsorted) : orderRepository.findByUserIdOrderByCreatedAtDescIdDesc(userId, unsorted);
+
+        return PageResponseDTO.from(page.map(OrderSummaryResponseDTO::from));
+    }
+
+    @Transactional(readOnly = true)
+    public OrderResponseDTO findById(Long orderId, Long userId, boolean isAdmin) {
+        var order = orderRepository
+                .findWithItemsById(orderId)
+                .filter(found -> isAdmin || found.getUserId().equals(userId))
+                .orElseThrow(OrderNotFoundException::new);
 
         return OrderResponseDTO.from(order);
     }

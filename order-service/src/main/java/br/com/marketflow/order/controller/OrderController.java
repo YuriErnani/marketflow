@@ -1,9 +1,14 @@
 package br.com.marketflow.order.controller;
 
 import br.com.marketflow.order.dto.OrderResponseDTO;
+import br.com.marketflow.order.dto.OrderSummaryResponseDTO;
+import br.com.marketflow.order.dto.PageResponseDTO;
 import br.com.marketflow.order.security.AuthenticatedUser;
+import br.com.marketflow.order.security.Role;
 import br.com.marketflow.order.service.OrderService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +24,20 @@ public class OrderController {
     @ResponseStatus(HttpStatus.CREATED)
     public OrderResponseDTO checkout(@AuthenticationPrincipal AuthenticatedUser user) {
         return orderService.checkout(user.id());
+    }
+
+    @GetMapping
+    public PageResponseDTO<OrderSummaryResponseDTO> findOrders(@AuthenticationPrincipal AuthenticatedUser user, @PageableDefault(size = 10) Pageable pageable) {
+        return orderService.findOrders(user.id(), isAdmin(user), pageable);
+    }
+
+    @GetMapping("/{id}")
+    public OrderResponseDTO findById(@PathVariable Long id, @AuthenticationPrincipal AuthenticatedUser user) {
+        return orderService.findById(id, user.id(), isAdmin(user));
+    }
+
+    private boolean isAdmin(AuthenticatedUser user) {
+        return user.role() == Role.ADMIN;
     }
 
 }
