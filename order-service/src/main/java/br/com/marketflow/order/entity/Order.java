@@ -1,5 +1,6 @@
 package br.com.marketflow.order.entity;
 
+import br.com.marketflow.order.exception.InvalidStatusTransitionException;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -54,6 +55,13 @@ public class Order {
 
     public List<OrderItem> getItems() {
         return Collections.unmodifiableList(items);
+    }
+
+    public void changeStatus(OrderStatus next) {
+        if (!status.canTransitionTo(next))
+            throw new InvalidStatusTransitionException(status, next);
+
+        this.status = next;
     }
 
 }

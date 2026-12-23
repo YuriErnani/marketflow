@@ -3,9 +3,11 @@ package br.com.marketflow.order.controller;
 import br.com.marketflow.order.dto.OrderResponseDTO;
 import br.com.marketflow.order.dto.OrderSummaryResponseDTO;
 import br.com.marketflow.order.dto.PageResponseDTO;
+import br.com.marketflow.order.dto.UpdateOrderStatusRequestDTO;
 import br.com.marketflow.order.security.AuthenticatedUser;
 import br.com.marketflow.order.security.Role;
 import br.com.marketflow.order.service.OrderService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -38,6 +40,16 @@ public class OrderController {
 
     private boolean isAdmin(AuthenticatedUser user) {
         return user.role() == Role.ADMIN;
+    }
+
+    @PostMapping("/{id}/cancel")
+    public OrderResponseDTO cancel(@PathVariable Long id, @AuthenticationPrincipal AuthenticatedUser user) {
+        return orderService.cancel(id, user.id(), isAdmin(user));
+    }
+
+    @PatchMapping("/{id}/status")
+    public OrderResponseDTO updateStatus(@PathVariable Long id, @Valid @RequestBody UpdateOrderStatusRequestDTO request) {
+        return orderService.updateStatus(id, request.status());
     }
 
 }

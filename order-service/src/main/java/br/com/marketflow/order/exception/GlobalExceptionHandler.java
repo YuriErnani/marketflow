@@ -76,6 +76,21 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return createProblem(HttpStatus.NOT_FOUND, "Order Not Found", ex.getMessage());
     }
 
+    @ExceptionHandler(InvalidStatusTransitionException.class)
+    public ProblemDetail handleInvalidStatusTransition(InvalidStatusTransitionException ex) {
+        var problem = createProblem(HttpStatus.CONFLICT, "Invalid Status Transition", ex.getMessage());
+
+        problem.setProperty("currentStatus", ex.getCurrentStatus());
+        problem.setProperty("requestedStatus", ex.getRequestedStatus());
+
+        return problem;
+    }
+
+    @ExceptionHandler(StatusNotAllowedException.class)
+    public ProblemDetail handleStatusNotAllowed(StatusNotAllowedException ex) {
+        return createProblem(HttpStatus.BAD_REQUEST, "Status Not Allowed", ex.getMessage());
+    }
+
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         Map<String, String> errors = new LinkedHashMap<>();

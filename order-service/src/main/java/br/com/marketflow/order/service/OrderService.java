@@ -4,8 +4,10 @@ import br.com.marketflow.order.dto.OrderResponseDTO;
 import br.com.marketflow.order.dto.OrderSummaryResponseDTO;
 import br.com.marketflow.order.dto.PageResponseDTO;
 import br.com.marketflow.order.entity.Order;
+import br.com.marketflow.order.entity.OrderStatus;
 import br.com.marketflow.order.exception.EmptyCartException;
 import br.com.marketflow.order.exception.OrderNotFoundException;
+import br.com.marketflow.order.exception.StatusNotAllowedException;
 import br.com.marketflow.order.repository.CartItemRepository;
 import br.com.marketflow.order.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
@@ -62,12 +64,43 @@ public class OrderService {
 
     @Transactional(readOnly = true)
     public OrderResponseDTO findById(Long orderId, Long userId, boolean isAdmin) {
+        return OrderResponseDTO.from(findVisibleOrder(orderId, userId, isAdmin));
+    }
+
+    @Transactional
+    public OrderResponseDTO cancel(Long orderId, Long userId, boolean isAdmin) {
+        var order = findVisibleOrder(orderId, userId, isAdmin);
+
+        order.changeStatus(OrderStatus.CANCELED);
+
+        inventoryService.release(order.getId());
+
+        log.info("Order {} canceled.", order.getId());
+
+        return OrderResponseDTO.from(order);
+    }
+
+    @Transactional
+    public OrderResponseDTO updateStatus(Long orderId, OrderStatus status) {
+        if (status != OrderStatus.SHIPPED && status != OrderStatus.DELIVERED)
+            throw new StatusNotAllowedException();
+
         var order = orderRepository
+                .findWithItemsById(orderId)
+                .orElseThrow(OrderNotFoundException::new);
+
+        order.changeStatus(status);
+
+        log.info("Order {} changed to {}.", order.getId(), status);
+
+        return OrderResponseDTO.from(order);
+    }
+
+    private Order findVisibleOrder(Long orderId, Long userId, boolean isAdmin) {
+        return orderRepository
                 .findWithItemsById(orderId)
                 .filter(found -> isAdmin || found.getUserId().equals(userId))
                 .orElseThrow(OrderNotFoundException::new);
-
-        return OrderResponseDTO.from(order);
     }
 
 }

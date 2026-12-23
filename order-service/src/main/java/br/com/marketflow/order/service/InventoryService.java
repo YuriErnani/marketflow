@@ -51,4 +51,15 @@ public class InventoryService {
         }
     }
 
+    public void release(Long orderId) {
+        try {
+            inventoryClient.release(orderId);
+        } catch (FeignException.NotFound e) {
+            log.warn("No reservation found for order {}. Nothing to release.", orderId);
+        } catch (FeignException e) {
+            log.error("Failed to release stock for order {}.", orderId, e);
+            throw new InventoryUnavailableException();
+        }
+    }
+
 }
