@@ -7,14 +7,17 @@ import br.com.marketflow.order.dto.UpdateOrderStatusRequestDTO;
 import br.com.marketflow.order.security.AuthenticatedUser;
 import br.com.marketflow.order.security.Role;
 import br.com.marketflow.order.service.OrderService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+@Tag(name = "Orders", description = "Checkout, order queries, cancellation and status changes")
 @RestController
 @RequestMapping("/api/v1/orders")
 @RequiredArgsConstructor
@@ -29,7 +32,7 @@ public class OrderController {
     }
 
     @GetMapping
-    public PageResponseDTO<OrderSummaryResponseDTO> findOrders(@AuthenticationPrincipal AuthenticatedUser user, @PageableDefault(size = 10) Pageable pageable) {
+    public PageResponseDTO<OrderSummaryResponseDTO> findOrders(@AuthenticationPrincipal AuthenticatedUser user, @ParameterObject @PageableDefault(size = 10) Pageable pageable) {
         return orderService.findOrders(user.id(), isAdmin(user), pageable);
     }
 

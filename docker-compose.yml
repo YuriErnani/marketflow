@@ -59,18 +59,38 @@ services:
       rabbitmq:
         condition: service_healthy
 
+  order-service:
+    build: ./order-service
+    env_file: .env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      CATALOG_SERVICE_URL: http://catalog-service:8082
+      INVENTORY_SERVICE_URL: http://inventory-service:8083
+    ports:
+      - "8084:8084"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      catalog-service:
+        condition: service_started
+      inventory-service:
+        condition: service_started
+
   api-gateway:
     build: ./api-gateway
     environment:
       USER_SERVICE_URL: http://user-service:8081
       CATALOG_SERVICE_URL: http://catalog-service:8082
       INVENTORY_SERVICE_URL: http://inventory-service:8083
+      ORDER_SERVICE_URL: http://order-service:8084
     ports:
       - "8080:8080"
     depends_on:
       - user-service
       - catalog-service
       - inventory-service
+      - order-service
 
   rabbitmq:
     image: rabbitmq:4-management

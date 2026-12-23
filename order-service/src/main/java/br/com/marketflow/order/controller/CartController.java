@@ -5,12 +5,14 @@ import br.com.marketflow.order.dto.CartResponseDTO;
 import br.com.marketflow.order.dto.UpdateCartItemRequestDTO;
 import br.com.marketflow.order.security.AuthenticatedUser;
 import br.com.marketflow.order.service.CartService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+@Tag(name = "Cart", description = "Shopping cart of the authenticated customer")
 @RestController
 @RequestMapping("/api/v1/cart")
 @RequiredArgsConstructor
