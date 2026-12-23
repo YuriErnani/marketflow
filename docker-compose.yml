@@ -44,6 +44,21 @@ services:
       rabbitmq:
         condition: service_healthy
 
+  inventory-service:
+    build: ./inventory-service
+    env_file: .env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      RABBITMQ_HOST: rabbitmq
+    ports:
+      - "8083:8083"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
   rabbitmq:
     image: rabbitmq:4-management
     environment:
