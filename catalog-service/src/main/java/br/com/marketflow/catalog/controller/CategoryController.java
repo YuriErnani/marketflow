@@ -19,9 +19,10 @@ public class CategoryController {
 
     private final CategoryService categoryService;
 
-    @GetMapping
-    public List<CategoryResponseDTO> findAll() {
-        return categoryService.findAll();
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public CategoryResponseDTO create(@Valid @RequestBody CategoryRequestDTO request) {
+        return categoryService.create(request);
     }
 
     @GetMapping("/{id}")
@@ -29,10 +30,9 @@ public class CategoryController {
         return categoryService.findById(id);
     }
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public CategoryResponseDTO create(@Valid @RequestBody CategoryRequestDTO request) {
-        return categoryService.create(request);
+    @GetMapping
+    public List<CategoryResponseDTO> findAll() {
+        return categoryService.findAll();
     }
 
     @PutMapping("/{id}")

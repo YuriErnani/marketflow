@@ -19,20 +19,6 @@ public class CategoryService {
 
     private final CategoryRepository categoryRepository;
 
-    @Transactional(readOnly = true)
-    public List<CategoryResponseDTO> findAll() {
-        return categoryRepository
-                .findAll(Sort.by("name"))
-                .stream()
-                .map(CategoryResponseDTO::from)
-                .toList();
-    }
-
-    @Transactional(readOnly = true)
-    public CategoryResponseDTO findById(Long id) {
-        return CategoryResponseDTO.from(findCategory(id));
-    }
-
     @Transactional
     public CategoryResponseDTO create(CategoryRequestDTO request) {
         var name = request.name().trim();
@@ -43,6 +29,20 @@ public class CategoryService {
         var category = new Category(name, normalize(request.description()));
 
         return CategoryResponseDTO.from(categoryRepository.save(category));
+    }
+
+    @Transactional(readOnly = true)
+    public CategoryResponseDTO findById(Long id) {
+        return CategoryResponseDTO.from(findCategory(id));
+    }
+
+    @Transactional(readOnly = true)
+    public List<CategoryResponseDTO> findAll() {
+        return categoryRepository
+                .findAll(Sort.by("name"))
+                .stream()
+                .map(CategoryResponseDTO::from)
+                .toList();
     }
 
     @Transactional
@@ -59,14 +59,14 @@ public class CategoryService {
         return CategoryResponseDTO.from(category);
     }
 
+    private String normalize(String description) {
+        return description == null || description.isBlank() ? null : description.trim();
+    }
+
     public Category findCategory(Long id) {
         return categoryRepository
                 .findById(id)
                 .orElseThrow(CategoryNotFoundException::new);
-    }
-
-    private String normalize(String description) {
-        return description == null || description.isBlank() ? null : description.trim();
     }
 
 }

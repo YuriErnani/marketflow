@@ -68,6 +68,27 @@ public class OrderService {
     }
 
     @Transactional
+    public OrderResponseDTO pay(Long orderId, Long userId) {
+        var order = lockVisibleOrder(orderId, userId, false);
+
+        if (!order.getStatus().canTransitionTo(OrderStatus.PAID))
+            throw new InvalidStatusTransitionException(order.getStatus(), OrderStatus.PAID);
+
+        var payment = paymentService.charge(order.getId(), order.getTotal());
+
+        if (payment.status() == PaymentStatus.DECLINED)
+            throw new PaymentDeclinedException(payment.declineReason());
+
+        inventoryService.confirm(order.getId());
+
+        order.changeStatus(OrderStatus.PAID);
+
+        log.info("Order {} paid with payment {}.", order.getId(), payment.id());
+
+        return OrderResponseDTO.from(order);
+    }
+
+    @Transactional
     public OrderResponseDTO cancel(Long orderId, Long userId, boolean isAdmin) {
         var order = lockVisibleOrder(orderId, userId, isAdmin);
 
@@ -106,27 +127,6 @@ public class OrderService {
                 .findWithLockById(orderId)
                 .filter(found -> isAdmin || found.getUserId().equals(userId))
                 .orElseThrow(OrderNotFoundException::new);
-    }
-
-    @Transactional
-    public OrderResponseDTO pay(Long orderId, Long userId) {
-        var order = lockVisibleOrder(orderId, userId, false);
-
-        if (!order.getStatus().canTransitionTo(OrderStatus.PAID))
-            throw new InvalidStatusTransitionException(order.getStatus(), OrderStatus.PAID);
-
-        var payment = paymentService.charge(order.getId(), order.getTotal());
-
-        if (payment.status() == PaymentStatus.DECLINED)
-            throw new PaymentDeclinedException(payment.declineReason());
-
-        inventoryService.confirm(order.getId());
-
-        order.changeStatus(OrderStatus.PAID);
-
-        log.info("Order {} paid with payment {}.", order.getId(), payment.id());
-
-        return OrderResponseDTO.from(order);
     }
 
 }

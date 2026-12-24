@@ -27,16 +27,6 @@ public class ProductService {
     private final CategoryService categoryService;
     private final ApplicationEventPublisher eventPublisher;
 
-    @Transactional(readOnly = true)
-    public ProductResponseDTO findById(Long id, boolean isAdmin) {
-        var product = findProduct(id);
-
-        if (!product.isActive() && !isAdmin)
-            throw new ProductNotFoundException();
-
-        return ProductResponseDTO.from(product);
-    }
-
     @Transactional
     public ProductResponseDTO create(ProductRequestDTO request) {
         var category = categoryService.findCategory(request.categoryId());
@@ -44,6 +34,32 @@ public class ProductService {
         var product = productRepository.save(new Product(request.name().trim(), normalize(request.description()), request.price(), category));
 
         eventPublisher.publishEvent(new ProductCreatedEvent(product.getId(), product.getName(), product.getCreatedAt()));
+
+        return ProductResponseDTO.from(product);
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponseDTO<ProductResponseDTO> search(String name, Long categoryId, BigDecimal minPrice, BigDecimal maxPrice, boolean isAdmin, Pageable pageable) {
+        pageable.getSort().forEach(order -> {
+            if (!SORTABLE_FIELDS.contains(order.getProperty()))
+                throw new InvalidSortException(order.getProperty());
+        });
+
+        var term = name == null ? "" : name.trim();
+
+        var page = productRepository
+                .search(term, categoryId, minPrice, maxPrice, isAdmin, pageable)
+                .map(ProductResponseDTO::from);
+
+        return PageResponseDTO.from(page);
+    }
+
+    @Transactional(readOnly = true)
+    public ProductResponseDTO findById(Long id, boolean isAdmin) {
+        var product = findProduct(id);
+
+        if (!product.isActive() && !isAdmin)
+            throw new ProductNotFoundException();
 
         return ProductResponseDTO.from(product);
     }
@@ -68,30 +84,14 @@ public class ProductService {
         return ProductResponseDTO.from(product);
     }
 
-    private Product findProduct(Long id) {
-        return productRepository
-                .findById(id)
-                .orElseThrow(ProductNotFoundException::new);
-    }
-
     private String normalize(String description) {
         return description == null || description.isBlank() ? null : description.trim();
     }
 
-    @Transactional(readOnly = true)
-    public PageResponseDTO<ProductResponseDTO> search(String name, Long categoryId, BigDecimal minPrice, BigDecimal maxPrice, boolean isAdmin, Pageable pageable) {
-        pageable.getSort().forEach(order -> {
-            if (!SORTABLE_FIELDS.contains(order.getProperty()))
-                throw new InvalidSortException(order.getProperty());
-        });
-
-        var term = name == null ? "" : name.trim();
-
-        var page = productRepository
-                .search(term, categoryId, minPrice, maxPrice, isAdmin, pageable)
-                .map(ProductResponseDTO::from);
-
-        return PageResponseDTO.from(page);
+    private Product findProduct(Long id) {
+        return productRepository
+                .findById(id)
+                .orElseThrow(ProductNotFoundException::new);
     }
 
 }

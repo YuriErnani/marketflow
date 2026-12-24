@@ -38,6 +38,17 @@ public class StockService {
     }
 
     @Transactional(readOnly = true)
+    public PageResponseDTO<StockResponseDTO> findLowStock(int threshold, Pageable pageable) {
+        var unsorted = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize());
+
+        var page = stockRepository
+                .findByAvailableQuantityLessThanEqualOrderByAvailableQuantityAscProductIdAsc(threshold, unsorted)
+                .map(StockResponseDTO::from);
+
+        return PageResponseDTO.from(page);
+    }
+
+    @Transactional(readOnly = true)
     public StockResponseDTO findByProductId(Long productId) {
         return stockRepository
                 .findByProductId(productId)
@@ -68,17 +79,6 @@ public class StockService {
         var page = stockMovementRepository
                 .findByProductIdOrderByCreatedAtDescIdDesc(productId, unsorted)
                 .map(StockMovementResponseDTO::from);
-
-        return PageResponseDTO.from(page);
-    }
-
-    @Transactional(readOnly = true)
-    public PageResponseDTO<StockResponseDTO> findLowStock(int threshold, Pageable pageable) {
-        var unsorted = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize());
-
-        var page = stockRepository
-                .findByAvailableQuantityLessThanEqualOrderByAvailableQuantityAscProductIdAsc(threshold, unsorted)
-                .map(StockResponseDTO::from);
 
         return PageResponseDTO.from(page);
     }

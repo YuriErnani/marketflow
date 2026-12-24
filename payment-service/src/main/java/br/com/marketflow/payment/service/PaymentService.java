@@ -59,15 +59,6 @@ public class PaymentService {
     }
 
     @Transactional(readOnly = true)
-    public List<PaymentResponseDTO> findByOrderId(Long orderId) {
-        return paymentRepository
-                .findByOrderIdOrderByCreatedAtDescIdDesc(orderId)
-                .stream()
-                .map(PaymentResponseDTO::from)
-                .toList();
-    }
-
-    @Transactional(readOnly = true)
     public PageResponseDTO<PaymentResponseDTO> findAll(Pageable pageable) {
         var unsorted = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize());
 
@@ -76,6 +67,15 @@ public class PaymentService {
                 .map(PaymentResponseDTO::from);
 
         return PageResponseDTO.from(page);
+    }
+
+    @Transactional(readOnly = true)
+    public List<PaymentResponseDTO> findByOrderId(Long orderId) {
+        return paymentRepository
+                .findByOrderIdOrderByCreatedAtDescIdDesc(orderId)
+                .stream()
+                .map(PaymentResponseDTO::from)
+                .toList();
     }
 
     private Payment process(Long orderId, BigDecimal amount) {

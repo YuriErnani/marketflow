@@ -27,15 +27,20 @@ public class ProductController {
 
     private final ProductService productService;
 
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ProductResponseDTO create(@Valid @RequestBody ProductRequestDTO request) {
+        return productService.create(request);
+    }
+
     @GetMapping("/{id}")
     public ProductResponseDTO findById(@PathVariable Long id, @AuthenticationPrincipal AuthenticatedUser user) {
         return productService.findById(id, isAdmin(user));
     }
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public ProductResponseDTO create(@Valid @RequestBody ProductRequestDTO request) {
-        return productService.create(request);
+    @GetMapping
+    public PageResponseDTO<ProductResponseDTO> search(@RequestParam(required = false) String name, @RequestParam(required = false) Long categoryId, @RequestParam(required = false) BigDecimal minPrice, @RequestParam(required = false) BigDecimal maxPrice, @ParameterObject @PageableDefault(size = 10, sort = "name") Pageable pageable, @AuthenticationPrincipal AuthenticatedUser user) {
+        return productService.search(name, categoryId, minPrice, maxPrice, isAdmin(user), pageable);
     }
 
     @PutMapping("/{id}")
@@ -50,11 +55,6 @@ public class ProductController {
 
     private boolean isAdmin(AuthenticatedUser user) {
         return user != null && user.role() == Role.ADMIN;
-    }
-
-    @GetMapping
-    public PageResponseDTO<ProductResponseDTO> search(@RequestParam(required = false) String name, @RequestParam(required = false) Long categoryId, @RequestParam(required = false) BigDecimal minPrice, @RequestParam(required = false) BigDecimal maxPrice, @ParameterObject @PageableDefault(size = 10, sort = "name") Pageable pageable, @AuthenticationPrincipal AuthenticatedUser user) {
-        return productService.search(name, categoryId, minPrice, maxPrice, isAdmin(user), pageable);
     }
 
 }
