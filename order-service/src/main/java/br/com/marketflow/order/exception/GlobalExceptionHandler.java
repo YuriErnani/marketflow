@@ -91,6 +91,16 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return createProblem(HttpStatus.BAD_REQUEST, "Status Not Allowed", ex.getMessage());
     }
 
+    @ExceptionHandler(PaymentDeclinedException.class)
+    public ProblemDetail handlePaymentDeclined(PaymentDeclinedException ex) {
+        return createProblem(HttpStatus.PAYMENT_REQUIRED, "Payment Declined", ex.getMessage());
+    }
+
+    @ExceptionHandler(PaymentUnavailableException.class)
+    public ProblemDetail handlePaymentUnavailable(PaymentUnavailableException ex) {
+        return createProblem(HttpStatus.SERVICE_UNAVAILABLE, "Payment Unavailable", ex.getMessage());
+    }
+
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         Map<String, String> errors = new LinkedHashMap<>();

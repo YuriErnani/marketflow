@@ -1,13 +1,12 @@
 package br.com.marketflow.order.service;
 
+import br.com.marketflow.order.client.PaymentStatus;
 import br.com.marketflow.order.dto.OrderResponseDTO;
 import br.com.marketflow.order.dto.OrderSummaryResponseDTO;
 import br.com.marketflow.order.dto.PageResponseDTO;
 import br.com.marketflow.order.entity.Order;
 import br.com.marketflow.order.entity.OrderStatus;
-import br.com.marketflow.order.exception.EmptyCartException;
-import br.com.marketflow.order.exception.OrderNotFoundException;
-import br.com.marketflow.order.exception.StatusNotAllowedException;
+import br.com.marketflow.order.exception.*;
 import br.com.marketflow.order.repository.CartItemRepository;
 import br.com.marketflow.order.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
@@ -26,6 +25,7 @@ public class OrderService {
     private final CartItemRepository cartItemRepository;
     private final CatalogService catalogService;
     private final InventoryService inventoryService;
+    private final PaymentService paymentService;
 
     @Transactional
     public OrderResponseDTO checkout(Long userId) {
@@ -69,7 +69,7 @@ public class OrderService {
 
     @Transactional
     public OrderResponseDTO cancel(Long orderId, Long userId, boolean isAdmin) {
-        var order = findVisibleOrder(orderId, userId, isAdmin);
+        var order = lockVisibleOrder(orderId, userId, isAdmin);
 
         order.changeStatus(OrderStatus.CANCELED);
 
@@ -85,9 +85,7 @@ public class OrderService {
         if (status != OrderStatus.SHIPPED && status != OrderStatus.DELIVERED)
             throw new StatusNotAllowedException();
 
-        var order = orderRepository
-                .findWithItemsById(orderId)
-                .orElseThrow(OrderNotFoundException::new);
+        var order = lockVisibleOrder(orderId, null, true);
 
         order.changeStatus(status);
 
@@ -101,6 +99,34 @@ public class OrderService {
                 .findWithItemsById(orderId)
                 .filter(found -> isAdmin || found.getUserId().equals(userId))
                 .orElseThrow(OrderNotFoundException::new);
+    }
+
+    private Order lockVisibleOrder(Long orderId, Long userId, boolean isAdmin) {
+        return orderRepository
+                .findWithLockById(orderId)
+                .filter(found -> isAdmin || found.getUserId().equals(userId))
+                .orElseThrow(OrderNotFoundException::new);
+    }
+
+    @Transactional
+    public OrderResponseDTO pay(Long orderId, Long userId) {
+        var order = lockVisibleOrder(orderId, userId, false);
+
+        if (!order.getStatus().canTransitionTo(OrderStatus.PAID))
+            throw new InvalidStatusTransitionException(order.getStatus(), OrderStatus.PAID);
+
+        var payment = paymentService.charge(order.getId(), order.getTotal());
+
+        if (payment.status() == PaymentStatus.DECLINED)
+            throw new PaymentDeclinedException(payment.declineReason());
+
+        inventoryService.confirm(order.getId());
+
+        order.changeStatus(OrderStatus.PAID);
+
+        log.info("Order {} paid with payment {}.", order.getId(), payment.id());
+
+        return OrderResponseDTO.from(order);
     }
 
 }

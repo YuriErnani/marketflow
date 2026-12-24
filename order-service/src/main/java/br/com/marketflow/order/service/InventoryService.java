@@ -62,4 +62,15 @@ public class InventoryService {
         }
     }
 
+    public void confirm(Long orderId) {
+        try {
+            inventoryClient.confirm(orderId);
+        } catch (FeignException.NotFound e) {
+            log.warn("No reservation found for order {}. Nothing to confirm.", orderId);
+        } catch (FeignException e) {
+            log.error("Failed to confirm stock for order {}.", orderId, e);
+            throw new InventoryUnavailableException();
+        }
+    }
+
 }

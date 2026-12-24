@@ -4,7 +4,7 @@ import feign.RequestInterceptor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 
-public class InventoryClientConfiguration {
+public class InternalApiClientConfiguration {
 
     private static final String HEADER = "X-Internal-Api-Key";
 

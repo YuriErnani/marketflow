@@ -50,6 +50,11 @@ public class OrderController {
         return orderService.cancel(id, user.id(), isAdmin(user));
     }
 
+    @PostMapping("/{id}/pay")
+    public OrderResponseDTO pay(@PathVariable Long id, @AuthenticationPrincipal AuthenticatedUser user) {
+        return orderService.pay(id, user.id());
+    }
+
     @PatchMapping("/{id}/status")
     public OrderResponseDTO updateStatus(@PathVariable Long id, @Valid @RequestBody UpdateOrderStatusRequestDTO request) {
         return orderService.updateStatus(id, request.status());

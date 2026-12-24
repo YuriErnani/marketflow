@@ -53,6 +53,11 @@ public class SecurityConfiguration {
                                 "/api/v1/orders/*/status")
                         .hasRole("ADMIN")
 
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/v1/orders/*/pay")
+                        .hasRole("CUSTOMER")
+
                         .anyRequest().authenticated())
 
                 .exceptionHandling(errors -> errors
