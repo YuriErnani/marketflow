@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1008 320" width="1008" height="320">
+<defs>
+  <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#656C76"/></marker>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#818CF8"/></marker>
+  <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#06B6D4"/></linearGradient>
+</defs>
+<rect x="12" y="52" width="216" height="64" rx="10" fill="#0D1117" stroke="#818CF8" stroke-width="1.5"/>
+<text x="120.0" y="81.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">Pending</text>
+<text x="120.0" y="99.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#9198A1">PENDING</text>
+<rect x="268" y="52" width="216" height="64" rx="10" fill="#0D1117" stroke="#3D444D" stroke-width="1.5"/>
+<text x="376.0" y="81.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">Paid</text>
+<text x="376.0" y="99.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#9198A1">PAID</text>
+<rect x="524" y="52" width="216" height="64" rx="10" fill="#0D1117" stroke="#3D444D" stroke-width="1.5"/>
+<text x="632.0" y="81.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">Shipped</text>
+<text x="632.0" y="99.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#9198A1">SHIPPED</text>
+<rect x="780" y="52" width="216" height="64" rx="10" fill="#0D1117" stroke="#3D444D" stroke-width="1.5"/>
+<text x="888.0" y="81.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">Delivered</text>
+<text x="888.0" y="99.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#9198A1">DELIVERED</text>
+<text x="120" y="22" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198A1">checkout</text>
+<polyline points="120,28 120,50" fill="none" stroke="#656C76" stroke-width="1.5" marker-end="url(#g)"/>
+<polyline points="230,84 266,84" fill="none" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="248.0" y="76" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198A1">pay</text>
+<polyline points="486,84 522,84" fill="none" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="504.0" y="76" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198A1">admin</text>
+<polyline points="742,84 778,84" fill="none" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="760.0" y="76" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198A1">admin</text>
+<path d="M168,118 C168,150 204,150 204,120" fill="none" stroke="#656C76" stroke-width="1.5" marker-end="url(#g)"/>
+<text x="214" y="146" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198A1">payment declined</text>
+<polyline points="72,118 72,224" fill="none" stroke="#656C76" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<text x="82" y="180" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198A1">cancel</text>
+<rect x="12" y="226" width="216" height="64" rx="10" fill="#0D1117" stroke="#3D444D" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="120.0" y="255.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">Canceled</text>
+<text x="120.0" y="273.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#9198A1">CANCELED</text>
+<text x="268" y="218" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#F0F6FC">Checkout reserves the stock: available decreases, reserved increases.</text>
+<text x="268" y="240" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#F0F6FC">Payment confirms the reservation, and the units leave the stock.</text>
+<text x="268" y="262" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#F0F6FC">A declined payment keeps the order pending, so it can be paid again.</text>
+<text x="268" y="284" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#F0F6FC">Cancellation applies only to pending orders and releases the stock.</text>
+</svg>

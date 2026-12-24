@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 920" width="1050" height="920">
+<defs>
+  <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#656C76"/></marker>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#818CF8"/></marker>
+  <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#06B6D4"/></linearGradient>
+</defs>
+<line x1="90" y1="64" x2="90" y2="900" stroke="#3D444D" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="10" y="20" width="160" height="44" rx="10" fill="#0D1117" stroke="#3D444D" stroke-width="1.5"/>
+<text x="90.0" y="47.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">Customer</text>
+<line x1="330" y1="64" x2="330" y2="900" stroke="#3D444D" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="250" y="20" width="160" height="44" rx="10" fill="#0D1117" stroke="#818CF8" stroke-width="1.5"/>
+<text x="330.0" y="47.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">order-service</text>
+<line x1="560" y1="64" x2="560" y2="900" stroke="#3D444D" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="480" y="20" width="160" height="44" rx="10" fill="#0D1117" stroke="#3D444D" stroke-width="1.5"/>
+<text x="560.0" y="47.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">catalog-service</text>
+<line x1="760" y1="64" x2="760" y2="900" stroke="#3D444D" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="680" y="20" width="160" height="44" rx="10" fill="#0D1117" stroke="#3D444D" stroke-width="1.5"/>
+<text x="760.0" y="47.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">inventory-service</text>
+<line x1="950" y1="64" x2="950" y2="900" stroke="#3D444D" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="870" y="20" width="160" height="44" rx="10" fill="#0D1117" stroke="#3D444D" stroke-width="1.5"/>
+<text x="950.0" y="47.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">payment-service</text>
+<text x="24" y="96" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#F0F6FC">Checkout</text>
+<line x1="24" y1="104" x2="1026" y2="104" stroke="#3D444D" stroke-width="1"/>
+<polyline points="90,140 327,140" fill="none" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="164.4" y="120" width="91.2" height="18" fill="#0D1117"/>
+<text x="210.0" y="132" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198A1">POST /orders</text>
+<rect x="215.0" y="164" width="230" height="30" rx="6" fill="#151B23" stroke="#3D444D" stroke-width="1.5"/>
+<text x="330" y="184" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#F0F6FC">Lock the cart rows</text>
+<polyline points="330,226 557,226" fill="none" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="353.2" y="206" width="183.60000000000002" height="18" fill="#0D1117"/>
+<text x="445.0" y="218" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198A1">Get current name and price</text>
+<polyline points="560,266 333,266" fill="none" stroke="#656C76" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<rect x="415.9" y="246" width="58.2" height="18" fill="#0D1117"/>
+<text x="445.0" y="258" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198A1">Product</text>
+<rect x="165.0" y="290" width="330" height="30" rx="6" fill="#151B23" stroke="#3D444D" stroke-width="1.5"/>
+<text x="330" y="310" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#F0F6FC">Create a PENDING order with a price snapshot</text>
+<polyline points="330,352 757,352" fill="none" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="482.9" y="332" width="124.2" height="18" fill="#0D1117"/>
+<text x="545.0" y="344" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198A1">Reserve the stock</text>
+<polyline points="760,392 333,392" fill="none" stroke="#656C76" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<rect x="473.0" y="372" width="144.0" height="18" fill="#0D1117"/>
+<text x="545.0" y="384" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198A1">204 · all or nothing</text>
+<rect x="215.0" y="416" width="230" height="30" rx="6" fill="#151B23" stroke="#3D444D" stroke-width="1.5"/>
+<text x="330" y="436" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#F0F6FC">Empty the cart</text>
+<polyline points="330,478 93,478" fill="none" stroke="#656C76" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<rect x="167.7" y="458" width="84.60000000000001" height="18" fill="#0D1117"/>
+<text x="210.0" y="470" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198A1">201 Created</text>
+<text x="24" y="528" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#F0F6FC">Payment</text>
+<line x1="24" y1="536" x2="1026" y2="536" stroke="#3D444D" stroke-width="1"/>
+<polyline points="90,572 327,572" fill="none" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="134.7" y="552" width="150.60000000000002" height="18" fill="#0D1117"/>
+<text x="210.0" y="564" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198A1">POST /orders/{id}/pay</text>
+<rect x="180.0" y="596" width="300" height="30" rx="6" fill="#151B23" stroke="#3D444D" stroke-width="1.5"/>
+<text x="330" y="616" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#F0F6FC">Lock the order and check it is PENDING</text>
+<polyline points="330,658 947,658" fill="none" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="561.4" y="638" width="157.20000000000002" height="18" fill="#0D1117"/>
+<text x="640.0" y="650" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198A1">Charge the order total</text>
+<polyline points="950,698 333,698" fill="none" stroke="#656C76" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<rect x="568.0" y="678" width="144.0" height="18" fill="#0D1117"/>
+<text x="640.0" y="690" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198A1">APPROVED or DECLINED</text>
+<rect x="40" y="722" width="970" height="104" rx="6" fill="none" stroke="#3D444D" stroke-width="1.5"/>
+<rect x="51.5" y="715.5" width="62.6" height="17.5" fill="#0D1117"/>
+<text x="82.8" y="727" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198A1">approved</text>
+<polyline points="330,758 757,758" fill="none" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="463.1" y="738" width="163.8" height="18" fill="#0D1117"/>
+<text x="545.0" y="750" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198A1">Confirm the reservation</text>
+<polyline points="330,798 93,798" fill="none" stroke="#656C76" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<rect x="151.2" y="778" width="117.60000000000001" height="18" fill="#0D1117"/>
+<text x="210.0" y="790" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198A1">200 · order PAID</text>
+<rect x="40" y="842" width="970" height="58" rx="6" fill="none" stroke="#3D444D" stroke-width="1.5"/>
+<rect x="51.5" y="835.5" width="62.6" height="17.5" fill="#0D1117"/>
+<text x="82.8" y="847" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198A1">declined</text>
+<polyline points="330,880 93,880" fill="none" stroke="#656C76" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<rect x="121.5" y="860" width="177.0" height="18" fill="#0D1117"/>
+<text x="210.0" y="872" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198A1">402 · order stays PENDING</text>
+</svg>

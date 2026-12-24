@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 540" width="1110" height="540">
+<defs>
+  <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#656C76"/></marker>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#818CF8"/></marker>
+  <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#06B6D4"/></linearGradient>
+</defs>
+<rect x="480" y="16" width="150" height="56" rx="10" fill="#0D1117" stroke="#3D444D" stroke-width="1.5"/>
+<text x="555.0" y="41.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">HTTP client</text>
+<text x="555.0" y="59.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#9198A1">Postman · Swagger</text>
+<rect x="24" y="104" width="1062" height="376" rx="14" fill="#151B23" stroke="#3D444D" stroke-width="1.5"/>
+<rect x="44" y="126" width="4" height="16" rx="2" fill="url(#brand)"/>
+<text x="56" y="139" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#F0F6FC">Docker Compose network</text>
+<text x="1066" y="139" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198A1">8 containers</text>
+<polyline points="555,74 555,118" fill="none" stroke="#656C76" stroke-width="1.5" marker-end="url(#g)"/>
+<rect x="475" y="120" width="160" height="56" rx="10" fill="#0D1117" stroke="#818CF8" stroke-width="1.5"/>
+<text x="555.0" y="145.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">API Gateway</text>
+<text x="555.0" y="163.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#9198A1">8080 · /api/v1/**</text>
+<polyline points="555,178 555,206" fill="none" stroke="#656C76" stroke-width="1.5"/>
+<polyline points="115,206 995,206" fill="none" stroke="#656C76" stroke-width="1.5"/>
+<polyline points="115.0,206 115.0,238" fill="none" stroke="#656C76" stroke-width="1.5" marker-end="url(#g)"/>
+<rect x="40" y="240" width="150" height="64" rx="10" fill="#0D1117" stroke="#3D444D" stroke-width="1.5"/>
+<text x="115.0" y="269.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">user-service</text>
+<text x="115.0" y="287.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#9198A1">8081 · user_db</text>
+<polyline points="295.0,206 295.0,238" fill="none" stroke="#656C76" stroke-width="1.5" marker-end="url(#g)"/>
+<rect x="220" y="240" width="150" height="64" rx="10" fill="#0D1117" stroke="#3D444D" stroke-width="1.5"/>
+<text x="295.0" y="269.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">catalog-service</text>
+<text x="295.0" y="287.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#9198A1">8082 · catalog_db</text>
+<polyline points="635.0,206 635.0,238" fill="none" stroke="#656C76" stroke-width="1.5" marker-end="url(#g)"/>
+<rect x="560" y="240" width="150" height="64" rx="10" fill="#0D1117" stroke="#3D444D" stroke-width="1.5"/>
+<text x="635.0" y="269.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">inventory-service</text>
+<text x="635.0" y="287.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#9198A1">8083 · inventory_db</text>
+<polyline points="815.0,206 815.0,238" fill="none" stroke="#656C76" stroke-width="1.5" marker-end="url(#g)"/>
+<rect x="740" y="240" width="150" height="64" rx="10" fill="#0D1117" stroke="#3D444D" stroke-width="1.5"/>
+<text x="815.0" y="269.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">order-service</text>
+<text x="815.0" y="287.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#9198A1">8084 · order_db</text>
+<polyline points="995.0,206 995.0,238" fill="none" stroke="#656C76" stroke-width="1.5" marker-end="url(#g)"/>
+<rect x="920" y="240" width="150" height="64" rx="10" fill="#0D1117" stroke="#3D444D" stroke-width="1.5"/>
+<text x="995.0" y="269.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">payment-service</text>
+<text x="995.0" y="287.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#9198A1">8085 · payment_db</text>
+<rect x="400" y="248" width="130" height="48" rx="10" fill="#1C1F3A" stroke="#818CF8" stroke-width="1.5"/>
+<text x="465.0" y="269.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">RabbitMQ</text>
+<text x="465.0" y="287.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#9198A1">ProductCreated</text>
+<polyline points="372,272 398,272" fill="none" stroke="#818CF8" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<polyline points="532,272 558,272" fill="none" stroke="#818CF8" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<polyline points="815,306 815,350" fill="none" stroke="#818CF8" stroke-width="1.5"/>
+<polyline points="295,350 995,350" fill="none" stroke="#818CF8" stroke-width="1.5"/>
+<polyline points="295,350 295,308" fill="none" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="635,350 635,308" fill="none" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="995,350 995,308" fill="none" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="555" y="372" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198A1">internal HTTP · OpenFeign with the internal API key</text>
+<rect x="405" y="396" width="300" height="60" rx="10" fill="#0D1117" stroke="#3D444D" stroke-width="1.5"/>
+<text x="555.0" y="423.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">PostgreSQL 17</text>
+<text x="555.0" y="441.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#9198A1">one database per service</text>
+<polyline points="200,510 236,510" fill="none" stroke="#656C76" stroke-width="1.5" marker-end="url(#g)"/>
+<text x="244" y="514" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198A1">Request routed by the gateway</text>
+<polyline points="480,510 516,510" fill="none" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="524" y="514" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198A1">Service-to-service call</text>
+<polyline points="730,510 766,510" fill="none" stroke="#818CF8" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="774" y="514" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198A1">Asynchronous event</text>
+</svg>
