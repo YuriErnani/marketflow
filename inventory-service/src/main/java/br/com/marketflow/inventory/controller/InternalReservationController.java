@@ -28,4 +28,10 @@ public class InternalReservationController {
         reservationService.release(orderId);
     }
 
+    @PostMapping("/{orderId}/confirm")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void confirm(@PathVariable Long orderId) {
+        reservationService.confirm(orderId);
+    }
+
 }

@@ -5,6 +5,7 @@ import br.com.marketflow.inventory.dto.ReservationRequestDTO;
 import br.com.marketflow.inventory.entity.MovementType;
 import br.com.marketflow.inventory.entity.Stock;
 import br.com.marketflow.inventory.entity.StockMovement;
+import br.com.marketflow.inventory.exception.ReservationClosedException;
 import br.com.marketflow.inventory.exception.ReservationNotFoundException;
 import br.com.marketflow.inventory.exception.StockNotFoundException;
 import br.com.marketflow.inventory.repository.StockMovementRepository;
@@ -70,8 +71,12 @@ public class ReservationService {
 
         if (stockMovementRepository.existsByOrderIdAndType(orderId, MovementType.RELEASE)) {
             log.info("Order {} was already released. Ignoring duplicate request.", orderId);
+
             return;
         }
+
+        if (stockMovementRepository.existsByOrderIdAndType(orderId, MovementType.WRITE_OFF))
+            throw new ReservationClosedException("This reservation was already confirmed and cannot be released.");
 
         for (int i = 0; i < reservations.size(); i++) {
             var reservation = reservations.get(i);
@@ -82,6 +87,38 @@ public class ReservationService {
         }
 
         log.info("Stock released for order {}.", orderId);
+    }
+
+    @Transactional
+    public void confirm(Long orderId) {
+        var reservations = stockMovementRepository.findByOrderIdAndTypeOrderByProductIdAsc(orderId, MovementType.RESERVATION);
+
+        if (reservations.isEmpty())
+            throw new ReservationNotFoundException();
+
+        var stocks = reservations
+                .stream()
+                .map(reservation -> lockStock(reservation.getProductId()))
+                .toList();
+
+        if (stockMovementRepository.existsByOrderIdAndType(orderId, MovementType.WRITE_OFF)) {
+            log.info("Order {} was already confirmed. Ignoring duplicate request.", orderId);
+
+            return;
+        }
+
+        if (stockMovementRepository.existsByOrderIdAndType(orderId, MovementType.RELEASE))
+            throw new ReservationClosedException("This reservation was already released and cannot be confirmed.");
+
+        for (int i = 0; i < reservations.size(); i++) {
+            var reservation = reservations.get(i);
+
+            stocks.get(i).writeOff(reservation.getQuantity());
+
+            stockMovementRepository.save(new StockMovement(reservation.getProductId(), MovementType.WRITE_OFF, reservation.getQuantity(), orderId));
+        }
+
+        log.info("Stock written off for order {}.", orderId);
     }
 
     private Stock lockStock(Long productId) {

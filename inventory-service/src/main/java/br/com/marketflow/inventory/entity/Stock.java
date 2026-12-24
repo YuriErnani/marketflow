@@ -48,4 +48,8 @@ public class Stock {
         this.availableQuantity += quantity;
     }
 
+    public void writeOff(int quantity) {
+        this.reservedQuantity -= quantity;
+    }
+
 }

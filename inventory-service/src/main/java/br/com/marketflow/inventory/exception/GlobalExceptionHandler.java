@@ -52,6 +52,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return createProblem(HttpStatus.NOT_FOUND, "Reservation Not Found", ex.getMessage());
     }
 
+    @ExceptionHandler(ReservationClosedException.class)
+    public ProblemDetail handleReservationClosed(ReservationClosedException ex) {
+        return createProblem(HttpStatus.CONFLICT, "Reservation Closed", ex.getMessage());
+    }
+
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         Map<String, String> errors = new LinkedHashMap<>();
