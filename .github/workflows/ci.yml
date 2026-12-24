@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: ${{ matrix.service }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        service:
+          - user-service
+          - catalog-service
+          - inventory-service
+          - order-service
+          - payment-service
+          - api-gateway
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: marketflow
+          POSTGRES_PASSWORD: marketflow
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U marketflow"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+      rabbitmq:
+        image: rabbitmq:4
+        env:
+          RABBITMQ_DEFAULT_USER: marketflow
+          RABBITMQ_DEFAULT_PASS: marketflow
+        ports:
+          - 5672:5672
+        options: >-
+          --health-cmd "rabbitmq-diagnostics -q ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    # Throwaway values that exist only inside this CI run.
+    env:
+      DB_HOST: localhost
+      DB_PORT: 5432
+      POSTGRES_USER: marketflow
+      POSTGRES_PASSWORD: marketflow
+      RABBITMQ_HOST: localhost
+      RABBITMQ_USER: marketflow
+      RABBITMQ_PASSWORD: marketflow
+      JWT_SECRET: ci-only-jwt-secret-with-no-real-use
+      INTERNAL_API_KEY: ci-only-internal-key
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v5
+
+      - name: Create the databases
+        env:
+          PGPASSWORD: marketflow
+        run: psql -h localhost -U marketflow -d postgres -f infra/postgres/01-create-databases.sql
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+          cache-dependency-path: ${{ matrix.service }}/pom.xml
+
+      - name: Build and test
+        working-directory: ${{ matrix.service }}
+        run: mvn -B verify
+
+      - name: Build the Docker image
+        working-directory: ${{ matrix.service }}
+        run: docker build -t marketflow/${{ matrix.service }}:ci .

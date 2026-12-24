@@ -2,6 +2,7 @@
 
 An e-commerce backend built as **microservices** with Java 21, Spring Boot 4 and Spring Cloud, focused on data consistency across services, concurrency control and asynchronous messaging.
 
+[![CI](https://github.com/YuriErnani/marketflow/actions/workflows/ci.yml/badge.svg)](https://github.com/YuriErnani/marketflow/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-21-4F46E5?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.2-4F46E5?logo=springboot&logoColor=white)
 ![Spring Cloud](https://img.shields.io/badge/Spring_Cloud-2026.0-4F46E5?logo=spring&logoColor=white)
@@ -140,6 +141,7 @@ The allowed transitions live in a single place, the `OrderStatus` enum, and the 
 | Documentation | springdoc-openapi (OpenAPI 3, Swagger UI) |
 | Build | Maven, Lombok |
 | Containers | Docker (multi-stage builds, non-root user), Docker Compose |
+| CI | GitHub Actions |
 | API testing | Postman |
 
 ## Getting started
@@ -392,10 +394,19 @@ The [`postman`](postman) folder contains one collection per service and a shared
 > [!WARNING]
 > Run the collections only against a local environment. They create users, products and orders.
 
+### Continuous integration
+
+On every push and pull request to `main`, the [CI workflow](.github/workflows/ci.yml) runs once for each service, in parallel:
+
+1. Starts temporary PostgreSQL and RabbitMQ containers and creates the five databases.
+2. Builds and verifies the service. Its startup test applies every Flyway migration to an empty database and validates the entity mappings against it.
+3. Builds the service's Docker image.
+
 ## Project structure
 
 ```text
 marketflow
+├── .github/workflows/ci.yml       # CI pipeline
 ├── api-gateway/                   # Spring Cloud Gateway: routes for every service
 ├── user-service/                  # Users and JWT issuing
 ├── catalog-service/               # Categories, products and the ProductCreated event
