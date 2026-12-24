@@ -17,10 +17,7 @@ public class ProductEventPublisher {
 
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void onProductCreated(ProductCreatedEvent event) {
-        rabbitTemplate.convertAndSend(
-                RabbitConfiguration.CATALOG_EXCHANGE,
-                RabbitConfiguration.PRODUCT_CREATED_KEY,
-                event);
+        rabbitTemplate.convertAndSend(RabbitConfiguration.CATALOG_EXCHANGE, RabbitConfiguration.PRODUCT_CREATED_KEY, event);
 
         log.info("Published ProductCreated for product {}.", event.productId());
     }

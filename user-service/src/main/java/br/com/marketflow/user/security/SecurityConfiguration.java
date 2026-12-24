@@ -33,7 +33,6 @@ public class SecurityConfiguration {
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
                 .authorizeHttpRequests(auth -> auth
-
                         .requestMatchers(
                                 "/actuator/health/**",
                                 "/error",
@@ -51,7 +50,6 @@ public class SecurityConfiguration {
                         .anyRequest().authenticated())
 
                 .exceptionHandling(errors -> errors
-
                         .authenticationEntryPoint((request, response, exception) ->
                                 exceptionResolver.resolveException(request, response, null, exception))
 

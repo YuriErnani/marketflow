@@ -21,7 +21,8 @@ public class TokenService {
 
     public Optional<AuthenticatedUser> validateToken(String token) {
         try {
-            var jwt = JWT.require(algorithm)
+            var jwt = JWT
+                    .require(algorithm)
                     .withIssuer(ISSUER)
                     .build()
                     .verify(token);

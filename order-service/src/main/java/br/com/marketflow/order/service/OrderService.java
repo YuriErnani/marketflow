@@ -29,7 +29,7 @@ public class OrderService {
 
     @Transactional
     public OrderResponseDTO checkout(Long userId) {
-        var cartItems = cartItemRepository.findByUserIdOrderByAddedAtAsc(userId);
+        var cartItems = cartItemRepository.findByUserIdForCheckout(userId);
 
         if (cartItems.isEmpty())
             throw new EmptyCartException();

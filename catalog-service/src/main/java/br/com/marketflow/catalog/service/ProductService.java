@@ -41,11 +41,7 @@ public class ProductService {
     public ProductResponseDTO create(ProductRequestDTO request) {
         var category = categoryService.findCategory(request.categoryId());
 
-        var product = productRepository.save(new Product(
-                request.name().trim(),
-                normalize(request.description()),
-                request.price(),
-                category));
+        var product = productRepository.save(new Product(request.name().trim(), normalize(request.description()), request.price(), category));
 
         eventPublisher.publishEvent(new ProductCreatedEvent(product.getId(), product.getName(), product.getCreatedAt()));
 

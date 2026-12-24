@@ -32,10 +32,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if (header != null && header.startsWith(PREFIX)) {
             var token = header.substring(PREFIX.length());
 
-            tokenService.validateToken(token)
-                    .flatMap(userRepository::findById)
-                    .filter(User::isActive)
-                    .ifPresent(this::authenticate);
+            tokenService.validateToken(token).flatMap(userRepository::findById).filter(User::isActive).ifPresent(this::authenticate);
         }
 
         filterChain.doFilter(request, response);

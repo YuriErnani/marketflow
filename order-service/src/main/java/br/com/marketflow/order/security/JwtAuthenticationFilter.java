@@ -27,8 +27,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         var header = request.getHeader("Authorization");
 
         if (header != null && header.startsWith(PREFIX))
-            tokenService.validateToken(header.substring(PREFIX.length()))
-                    .ifPresent(this::authenticate);
+            tokenService.validateToken(header.substring(PREFIX.length())).ifPresent(this::authenticate);
 
         filterChain.doFilter(request, response);
     }

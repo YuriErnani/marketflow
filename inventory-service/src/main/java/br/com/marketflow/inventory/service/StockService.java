@@ -28,6 +28,7 @@ public class StockService {
     public void createStock(Long productId) {
         if (stockRepository.existsByProductId(productId)) {
             log.info("Stock for product {} already exists. Ignoring duplicate event.", productId);
+
             return;
         }
 

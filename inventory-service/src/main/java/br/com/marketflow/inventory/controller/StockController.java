@@ -35,8 +35,7 @@ public class StockController {
 
     @PostMapping("/{productId}/entries")
     @ResponseStatus(HttpStatus.CREATED)
-    public StockResponseDTO addEntry(@PathVariable Long productId,
-                                     @Valid @RequestBody StockEntryRequestDTO request) {
+    public StockResponseDTO addEntry(@PathVariable Long productId, @Valid @RequestBody StockEntryRequestDTO request) {
         return stockService.addEntry(productId, request.quantity());
     }
 

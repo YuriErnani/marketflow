@@ -3,6 +3,7 @@ package br.com.marketflow.inventory.service;
 import br.com.marketflow.inventory.dto.ReservationItemDTO;
 import br.com.marketflow.inventory.dto.ReservationRequestDTO;
 import br.com.marketflow.inventory.entity.MovementType;
+import br.com.marketflow.inventory.entity.Stock;
 import br.com.marketflow.inventory.entity.StockMovement;
 import br.com.marketflow.inventory.exception.ReservationNotFoundException;
 import br.com.marketflow.inventory.exception.StockNotFoundException;
@@ -27,23 +28,27 @@ public class ReservationService {
     public void reserve(ReservationRequestDTO request) {
         var orderId = request.orderId();
 
-        if (stockMovementRepository.existsByOrderIdAndType(orderId, MovementType.RESERVATION)) {
-            log.info("Order {} already has a reservation. Ignoring duplicate request.", orderId);
-            return;
-        }
-
         var items = request
                 .items()
                 .stream()
                 .sorted(Comparator.comparing(ReservationItemDTO::productId))
                 .toList();
 
-        for (var item : items) {
-            var stock = stockRepository
-                    .findByProductIdForUpdate(item.productId())
-                    .orElseThrow(StockNotFoundException::new);
+        var stocks = items
+                .stream()
+                .map(item -> lockStock(item.productId()))
+                .toList();
 
-            stock.reserve(item.quantity());
+        if (stockMovementRepository.existsByOrderIdAndType(orderId, MovementType.RESERVATION)) {
+            log.info("Order {} already has a reservation. Ignoring duplicate request.", orderId);
+
+            return;
+        }
+
+        for (int i = 0; i < items.size(); i++) {
+            var item = items.get(i);
+
+            stocks.get(i).reserve(item.quantity());
 
             stockMovementRepository.save(new StockMovement(item.productId(), MovementType.RESERVATION, item.quantity(), orderId));
         }
@@ -58,22 +63,31 @@ public class ReservationService {
         if (reservations.isEmpty())
             throw new ReservationNotFoundException();
 
+        var stocks = reservations
+                .stream()
+                .map(reservation -> lockStock(reservation.getProductId()))
+                .toList();
+
         if (stockMovementRepository.existsByOrderIdAndType(orderId, MovementType.RELEASE)) {
             log.info("Order {} was already released. Ignoring duplicate request.", orderId);
             return;
         }
 
-        for (var reservation : reservations) {
-            var stock = stockRepository
-                    .findByProductIdForUpdate(reservation.getProductId())
-                    .orElseThrow(StockNotFoundException::new);
+        for (int i = 0; i < reservations.size(); i++) {
+            var reservation = reservations.get(i);
 
-            stock.release(reservation.getQuantity());
+            stocks.get(i).release(reservation.getQuantity());
 
             stockMovementRepository.save(new StockMovement(reservation.getProductId(), MovementType.RELEASE, reservation.getQuantity(), orderId));
         }
 
         log.info("Stock released for order {}.", orderId);
+    }
+
+    private Stock lockStock(Long productId) {
+        return stockRepository
+                .findByProductIdForUpdate(productId)
+                .orElseThrow(StockNotFoundException::new);
     }
 
 }

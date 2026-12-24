@@ -37,11 +37,7 @@ public class TokenService {
 
     public Optional<Long> validateToken(String token) {
         try {
-            var subject = JWT.require(algorithm)
-                    .withIssuer(ISSUER)
-                    .build()
-                    .verify(token)
-                    .getSubject();
+            var subject = JWT.require(algorithm).withIssuer(ISSUER).build().verify(token).getSubject();
 
             return Optional.of(Long.valueOf(subject));
         } catch (JWTVerificationException | NumberFormatException e) {
